@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 3er Aniversario ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Playfair+Display:ital,wght=0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #1a1226; 
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        /* --- EFECTO PÉTALOS CAYENDO --- */
+        .petal {
+            position: absolute;
+            top: -20px;
+            background-color: #b39ddb; 
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { top: -20px; transform: translateX(0) rotate(0deg); opacity: 0.6; }
+            100% { top: 105vh; transform: translateX(150px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CORAZONES FLOTANTES AL VER LAS FLORES --- */
+        .floating-heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 2.5s ease-out forwards;
+            z-index: 20;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5) rotate(20deg); opacity: 0; }
+        }
+
+        /* Contenedor Principal */
+        .wrapper {
+            position: relative;
+            width: 380px;
+            height: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- SOBRE MORADO VINTAGE --- */
+        .envelope-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 260px;
+            background-color: #513b63; 
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s, filter 0.8s;
+            z-index: 5;
+        }
+        .envelope-wrapper:hover { transform: scale(1.02) translateY(-5px); }
+        
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-top: 140px solid #3b284c; 
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 6;
+        }
+        
+        .envelope-inner {
+            position: absolute;
+            width: 100%; height: 100%;
+            border-left: 190px solid #634b75;
+            border-right: 190px solid #634b75;
+            border-bottom: 130px solid #513b63;
+            top: 0; z-index: 7;
+            border-bottom-left-radius: 6px; border-bottom-right-radius: 6px;
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 115px; left: 50%;
+            transform: translateX(-50%);
+            width: 55px; height: 55px;
+            background: radial-gradient(circle, #bfa34b 40%, #8a6f26 90%); 
+            border-radius: 50%; z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            display: flex; justify-content: center; align-items: center;
+            transition: all 0.6s ease-in-out;
+            pointer-events: none;
+        }
+        .wax-seal::after { content: '❤'; font-size: 24px; color: #544312; }
+
+        .envelope-wrapper.open::before { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .wax-seal { transform: translateX(-50%) translateY(-60px) scale(0); opacity: 0; }
+        .envelope-wrapper.fade-out { opacity: 0; transform: scale(0.7) translateY(150px) rotate(-5deg); filter: blur(4px); pointer-events: none; }
+
+        /* --- CARTAS CONTENEDOR (3 páginas) --- */
+        .card-container {
+            position: absolute;
+            width: 350px;
+            height: 500px;
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+            transform: translateY(150px) scale(0.6);
+            opacity: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .card-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            z-index: 12;
+            animation: floatingCard 4s ease-in-out infinite alternate 1s; 
+        }
+
+        @keyframes floatingCard {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* Slider para 3 páginas (300% de ancho) */
+        .slider {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .card {
+            width: 33.333%;
+            height: 100%;
+            background: #fdf8f2;
+            background-image: radial-gradient(#faf2e8 20%, transparent 20%), radial-gradient(#faf2e8 20%, transparent 20%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border: 1px solid #e3d3c3;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid #d1bfa7;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .swipe-hint {
+            position: absolute;
+            bottom: 15px; right: 25px;
+            font-size: 11px;
+            color: #8c7662;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            animation: bounce 1.5s infinite;
+            cursor: pointer;
+        }
+
+        .btn-navigation {
+            position: absolute;
+            bottom: 15px;
+            font-family: 'Cinzel', serif;
+            background: none; border: none; color: #8c7662;
+            cursor: pointer; font-size: 11px; letter-spacing: 1px;
+        }
+        .btn-left { left: 25px; }
+        .btn-right { right: 25px; animation: bounce 1.5s infinite; }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #513b63; 
+            margin-bottom: 20px;
+            font-size: 20px;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #d1bfa7;
+            padding-bottom: 5px;
+            width: 100%;
+        }
+        
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px; width: 100%; margin-top: 5px;
+        }
+        .time-box {
+            background-color: rgba(240, 225, 207, 0.4);
+            padding: 15px 10px; border-radius: 2px; border: 1px dashed #c2ae97;
+        }
+        .time-box span { display: block; font-size: 26px; font-weight: 700; color: #634b75; font-family: 'Cinzel', serif; }
+        .time-box label { font-size: 10px; color: #6e5d4f; text-transform: uppercase; letter-spacing: 2px; font-family: 'Cinzel', serif; }
+
+        .poem {
+            font-family: 'Playfair Display', serif;
+            font-style: italic; color: #2b2520; line-height: 1.7;
+            font-size: 13px; white-space: pre-line;
+            max-height: 340px; overflow-y: auto; padding-right: 5px;
+        }
+        
+        /* --- PÁGINA EXCLUSIVA DEL RAMO --- */
+        .bouquet-card h3 {
+            font-family: 'Cinzel', serif;
+            color: #634b75;
+            font-size: 15px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .bouquet {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            height: 160px;
+            margin-top: 10px;
+        }
+        .flowers-group {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            width: 140px;
+            height: 70px;
+        }
+        .flower {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            background: radial-gradient(circle, #e1bee7 20%, #7b1fa2 70%);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15), 0 0 0 5px rgba(123, 31, 162, 0.1);
+        }
+        .fl1 { top: -10px; left: 20px; background: radial-gradient(circle, #f3e5f5 20%, #8e24aa 70%); }
+        .fl2 { top: -25px; left: 51px; background: radial-gradient(circle, #e1bee7 20%, #6a1b9a 70%); width: 42px; height: 42px; }
+        .fl3 { top: -10px; left: 85px; background: radial-gradient(circle, #f3e5f5 20%, #8e24aa 70%); }
+        .fl4 { top: 15px; left: 32px; background: radial-gradient(circle, #e1bee7 20%, #4a148c 70%); }
+        .fl5 { top: 15px; left: 72px; background: radial-gradient(circle, #e1bee7 20%, #4a148c 70%); }
+        
+        .stems {
+            width: 6px;
+            height: 70px;
+            background-color: #4caf50;
+            border-radius: 3px;
+            position: relative;
+            top: -5px;
+            transform: rotate(3deg);
+            box-shadow: -10px -5px 0 #388e3c, 10px -5px 0 #388e3c, -5px -2px 0 #4caf50, 5px -2px 0 #4caf50;
+        }
+        .stems::after {
+            content: '🎀';
+            position: absolute;
+            top: 15px;
+            left: -11px;
+            font-size: 22px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Pétalos del fondo
+        const petalCount = 30;
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 14 + 8 + 'px';
+            petal.style.height = Math.random() * 14 + 8 + 'px';
+            petal.style.animationDuration = Math.random() * 5 + 4 + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(petal);
+        }
+    </script>
+
+    <div class="wrapper">
+        <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+            <div class="wax-seal"></div>
+            <div class="envelope-inner"></div>
+        </div>
+
+        <div class="card-container" id="cardContainer">
+            <div class="slider" id="slider">
+                
+                <!-- PÁGINA 1: CONTADOR -->
+                <div class="card" onclick="changePage(1)">
+                    <h2>Nuestro Tiempo Juntos</h2>
+                    <div class="countdown">
+                        <div class="time-box"><span id="days">00</span><label>Días</label></div>
+                        <div class="time-box"><span id="hours">00</span><label>Horas</label></div>
+                        <div class="time-box"><span id="minutes">00</span><label>Minutos</label></div>
+                        <div class="time-box"><span id="seconds">00</span><label>Segundos</label></div>
+                    </div>
+                    <div class="swipe-hint">Leer poema 👉</div>
+                </div>
+
+                <!-- PÁGINA 2: POEMA -->
+                <div class="card">
+                    <h2>Amo todo de ti</h2>
+                    <p class="poem">
+                        Me gustan tus ojos, tu risa,
+                        y tu mágica forma de pensar.
+                        Tu mirada bella y angelical,
+                        que me vuelve a sonrojar.
+
+                        Amo tus caricias, tu voz,
+                        y ese carisma sin igual.
+                        Robarte un beso de la nada
+                        es un impulso inevitable.
+
+                        En mis tormentas frías
+                        tu abrazo aleja la soledad,
+                        cambiaste todos mis grises
+                        por una hermosa realidad.
+                    </p>
+                    <button class="btn-navigation btn-left" onclick="changePage(0)">👈 Volver</button>
+                    <button class="btn-navigation btn-right" onclick="changePage(2)">Un detalle 👉</button>
+                </div>
+
+                <!-- PÁGINA 3: RAMO DEDICADO -->
+                <div class="card bouquet-card" id="flowerPage">
+                    <h2>Para Ti</h2>
+                    <h3>Un ramito de flores moradas para alegrar tu corazón...</h3>
+                    
+                    <div class="bouquet">
+                        <div class="flowers-group">
+                            <div class="flower fl1"></div>
+                            <div class="flower fl2"></div>
+                            <div class="flower fl3"></div>
+                            <div class="flower fl4"></div>
+                            <div class="flower fl5"></div>
+                        </div>
+                        <div class="stems"></div>
+                    </div>
+
+                    <button class="btn-navigation btn-left" onclick="changePage(1)">👈 Poema</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startDate = new Date(2023, 5, 29, 0, 0, 0);
+        let heartInterval;
+
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - startDate;
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const cardContainer = document.getElementById('cardContainer');
+            envelope.classList.add('open');
+            setTimeout(() => {
+                cardContainer.classList.add('visible');
+                envelope.classList.add('fade-out');
+            }, 750);
+        }
+
+        // Navegación (0 = Contador, 1 = Poema, 2 = Flores)
+        function changePage(pageIndex) {
+            const slider = document.getElementById('slider');
+            slider.style.transform = `translateX(-${pageIndex * 33.333}%)`;
+
+            if (pageIndex === 2) {
+                startHearts();
+            } else {
+                stopHearts();
+            }
+        }
+
+        // Generador de efectos flotantes (Corazones y destellos)
+        function createHeart() {
+            const flowerPage = document.getElementById('flowerPage');
+            if (!flowerPage) return;
+            
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            // Mezcla de emoticonos para dar variedad visual
+            heart.innerHTML = ['❤️', '💖', '✨', '💜', '🌸'][Math.floor(Math.random() * 5)];
+            
+            heart.style.left = (Math.random() * 60 + 20) + '%';
+            heart.style.bottom = '30%'; 
+            heart.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+            
+            flowerPage.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 2500);
+        }
+
+        function startHearts() {
+            if (!heartInterval) {
+                heartInterval = setInterval(createHeart, 300);
+            }
+        }
+
+        function stopHearts() {
+            clearInterval(heartInterval);
+            heartInterval = null;
+        }
+    </script>
+</body>
+</html>
